@@ -69,33 +69,21 @@ yesBtn.addEventListener('click', function() {
 });
 
 // Handle email form submission
+// Replace the email form submission with this:
 emailForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    
     const email = emailInput.value;
     
-    // Display the email
-    displayEmail.textContent = email;
-    
-    // Log to console (you can also send this to a backend/database)
-    console.log('Email received:', email);
-    
-    // Store in localStorage for demo purposes
-    localStorage.setItem('dateEmail', email);
-    
-    // Hide response container
-    responseContainer.classList.add('hidden');
-    
-    // Show final message
-    finalMessage.classList.remove('hidden');
-    
-    // Optional: You could send this to a backend API here
-    // Example:
-    // fetch('your-api-endpoint', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify({ email: email })
-    // });
+    // Send to Formspree
+    fetch('https://formspree.io/f/mpqqlegr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+    }).then(() => {
+        displayEmail.textContent = email;
+        responseContainer.classList.add('hidden');
+        finalMessage.classList.remove('hidden');
+    });
 });
 
 // Simple confetti effect
