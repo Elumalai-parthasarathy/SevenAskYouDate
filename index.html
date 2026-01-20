@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="questionContainer">
+        <div class="emoji">🌹</div>
+        <h1 class="question">Would you like to go out for dinner with me? 🍽️</h1>
+        <div class="buttons-container">
+            <button class="yes-btn" id="yesBtn">Yes! 💕</button>
+            <button class="no-btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="response-container hidden" id="responseContainer">
+        <div class="celebration">
+            <div class="emoji-big">🎉</div>
+            <h1 class="success-message">Yay! I'm so excited! 💖</h1>
+            <p class="subtitle">Please leave your email so I can send you the details:</p>
+            <form id="emailForm" class="email-form">
+                <input 
+                    type="email" 
+                    id="emailInput" 
+                    placeholder="your.email@example.com" 
+                    required
+                    class="email-input"
+                />
+                <button type="submit" class="submit-btn">Send 💌</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="final-message hidden" id="finalMessage">
+        <div class="emoji-big">💝</div>
+        <h1>Thank you!</h1>
+        <p class="email-display">I'll send the details to: <span id="displayEmail"></span></p>
+        <p class="subtitle">Can't wait to see you! 🥰</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
