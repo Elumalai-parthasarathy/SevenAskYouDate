@@ -20,14 +20,42 @@
         <div class="celebration">
             <div class="emoji-big">🎉</div>
             <h1 class="success-message">Yay! I'm so excited! 💖</h1>
-            <p class="subtitle">Please leave your email so I can send you the details:</p>
+            <p class="subtitle">Please share your details so we can plan our date:</p>
             <form id="emailForm" class="email-form">
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    placeholder="Your Name 👤" 
+                    required
+                    class="form-input"
+                />
                 <input 
                     type="email" 
                     id="emailInput" 
-                    placeholder="your.email@example.com" 
+                    placeholder="Your Email 📧" 
                     required
-                    class="email-input"
+                    class="form-input"
+                />
+                <input 
+                    type="date" 
+                    id="dateInput" 
+                    placeholder="Preferred Date 📅" 
+                    required
+                    class="form-input"
+                />
+                <input 
+                    type="time" 
+                    id="timeInput" 
+                    placeholder="Preferred Time ⏰" 
+                    required
+                    class="form-input"
+                />
+                <input 
+                    type="text" 
+                    id="placeInput" 
+                    placeholder="Preferred Place 📍" 
+                    required
+                    class="form-input"
                 />
                 <button type="submit" class="submit-btn">Send 💌</button>
             </form>
@@ -37,7 +65,13 @@
     <div class="final-message hidden" id="finalMessage">
         <div class="emoji-big">💝</div>
         <h1>Thank you!</h1>
-        <p class="email-display">I'll send the details to: <span id="displayEmail"></span></p>
+        <div class="details-display">
+            <p class="detail-item">👤 Name: <span id="displayName"></span></p>
+            <p class="detail-item">📧 Email: <span id="displayEmail"></span></p>
+            <p class="detail-item">📅 Date: <span id="displayDate"></span></p>
+            <p class="detail-item">⏰ Time: <span id="displayTime"></span></p>
+            <p class="detail-item">📍 Place: <span id="displayPlace"></span></p>
+        </div>
         <p class="subtitle">Can't wait to see you! 🥰</p>
     </div>
 

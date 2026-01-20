@@ -7,8 +7,16 @@ const questionContainer = document.getElementById('questionContainer');
 const responseContainer = document.getElementById('responseContainer');
 const finalMessage = document.getElementById('finalMessage');
 const emailForm = document.getElementById('emailForm');
+const nameInput = document.getElementById('nameInput');
 const emailInput = document.getElementById('emailInput');
+const dateInput = document.getElementById('dateInput');
+const timeInput = document.getElementById('timeInput');
+const placeInput = document.getElementById('placeInput');
+const displayName = document.getElementById('displayName');
 const displayEmail = document.getElementById('displayEmail');
+const displayDate = document.getElementById('displayDate');
+const displayTime = document.getElementById('displayTime');
+const displayPlace = document.getElementById('displayPlace');
 
 // Handle No button clicks
 noBtn.addEventListener('click', function() {
@@ -69,21 +77,86 @@ yesBtn.addEventListener('click', function() {
 });
 
 // Handle email form submission
-// Replace the email form submission with this:
 emailForm.addEventListener('submit', function(e) {
     e.preventDefault();
+    
+    const name = nameInput.value;
     const email = emailInput.value;
+    const date = dateInput.value;
+    const time = timeInput.value;
+    const place = placeInput.value;
+    
+    // Format date nicely
+    const dateObj = new Date(date);
+    const formattedDate = dateObj.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+    
+    // Format time nicely
+    const timeObj = new Date('2000-01-01 ' + time);
+    const formattedTime = timeObj.toLocaleTimeString('en-US', { 
+        hour: 'numeric', 
+        minute: '2-digit',
+        hour12: true 
+    });
+    
+    // Display all the information
+    displayName.textContent = name;
+    displayEmail.textContent = email;
+    displayDate.textContent = formattedDate;
+    displayTime.textContent = formattedTime;
+    displayPlace.textContent = place;
+    
+    // Log to console
+    console.log('Date Details Received:');
+    console.log('Name:', name);
+    console.log('Email:', email);
+    console.log('Date:', formattedDate);
+    console.log('Time:', formattedTime);
+    console.log('Place:', place);
+    
+    // Store in localStorage for demo purposes
+    localStorage.setItem('dateDetails', JSON.stringify({
+        name: name,
+        email: email,
+        date: formattedDate,
+        time: formattedTime,
+        place: place
+    }));
     
     // Send to Formspree
     fetch('https://formspree.io/f/mpqqlegr', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email })
-    }).then(() => {
-        displayEmail.textContent = email;
-        responseContainer.classList.add('hidden');
-        finalMessage.classList.remove('hidden');
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            date: formattedDate,
+            time: formattedTime,
+            place: place,
+            message: `New dinner date request!\n\nName: ${name}\nEmail: ${email}\nPreferred Date: ${formattedDate}\nPreferred Time: ${formattedTime}\nPreferred Place: ${place}`
+        })
+    }).then(response => {
+        if (response.ok) {
+            console.log('Successfully sent to Formspree!');
+        } else {
+            console.log('Formspree submission failed, but data is saved locally');
+        }
+    }).catch(error => {
+        console.log('Error sending to Formspree:', error);
+        console.log('Data is saved locally in localStorage');
     });
+    
+    // Hide response container
+    responseContainer.classList.add('hidden');
+    
+    // Show final message
+    finalMessage.classList.remove('hidden');
 });
 
 // Simple confetti effect

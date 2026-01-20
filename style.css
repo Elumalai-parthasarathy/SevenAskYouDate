@@ -166,7 +166,7 @@ body {
     align-items: center;
 }
 
-.email-input {
+.form-input {
     width: 100%;
     max-width: 400px;
     padding: 15px 20px;
@@ -175,6 +175,23 @@ body {
     border-radius: 50px;
     outline: none;
     text-align: center;
+}
+
+.form-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Date and time inputs */
+.form-input[type="date"],
+.form-input[type="time"] {
+    color: #333;
+    cursor: pointer;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator,
+.form-input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.5);
 }
 
 .submit-btn {
@@ -222,18 +239,28 @@ body {
     font-weight: 700;
 }
 
-.email-display {
-    font-size: 24px;
-    margin: 20px 0;
+.details-display {
     background: rgba(255, 255, 255, 0.2);
-    padding: 20px 30px;
+    padding: 30px;
     border-radius: 20px;
     backdrop-filter: blur(10px);
+    margin: 20px 0;
+    max-width: 500px;
 }
 
-.email-display span {
+.detail-item {
+    font-size: 20px;
+    margin: 15px 0;
+    text-align: left;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.detail-item span {
     font-weight: 700;
     color: #ffd700;
+    margin-left: 5px;
 }
 
 /* Animation for growing Yes button */
@@ -261,7 +288,12 @@ body {
         font-size: 40px;
     }
     
-    .email-display {
-        font-size: 18px;
+    .detail-item {
+        font-size: 16px;
+    }
+    
+    .form-input {
+        font-size: 16px;
+        padding: 12px 15px;
     }
 }
