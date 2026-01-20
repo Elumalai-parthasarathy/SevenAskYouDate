@@ -16,10 +16,19 @@
         </div>
     </div>
 
-    <div class="response-container hidden" id="responseContainer">
+    <div class="confirmation-container hidden" id="confirmationContainer">
         <div class="celebration">
             <div class="emoji-big">🎉</div>
             <h1 class="success-message">Yay! I'm so excited! 💖</h1>
+            <p class="subtitle">Let's plan our perfect date together!</p>
+            <button class="continue-btn" id="continueBtn">Let's fix the date 💝</button>
+        </div>
+    </div>
+
+    <div class="response-container hidden" id="responseContainer">
+        <div class="celebration">
+            <div class="emoji-big">📝</div>
+            <h1 class="success-message">Tell me about you! 💖</h1>
             <p class="subtitle">Please share your details so we can plan our date:</p>
             <form id="emailForm" class="email-form">
                 <input 
@@ -30,11 +39,13 @@
                     class="form-input"
                 />
                 <input 
-                    type="email" 
-                    id="emailInput" 
-                    placeholder="Your Email 📧" 
+                    type="tel" 
+                    id="mobileInput" 
+                    placeholder="Your Mobile Number 📱" 
                     required
+                    pattern="[0-9]{10}"
                     class="form-input"
+                    maxlength="10"
                 />
                 <input 
                     type="date" 
@@ -67,7 +78,7 @@
         <h1>Thank you!</h1>
         <div class="details-display">
             <p class="detail-item">👤 Name: <span id="displayName"></span></p>
-            <p class="detail-item">📧 Email: <span id="displayEmail"></span></p>
+            <p class="detail-item">📱 Mobile: <span id="displayMobile"></span></p>
             <p class="detail-item">📅 Date: <span id="displayDate"></span></p>
             <p class="detail-item">⏰ Time: <span id="displayTime"></span></p>
             <p class="detail-item">📍 Place: <span id="displayPlace"></span></p>

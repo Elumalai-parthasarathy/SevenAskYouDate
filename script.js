@@ -4,16 +4,18 @@ let scaleFactor = 1;
 const yesBtn = document.getElementById('yesBtn');
 const noBtn = document.getElementById('noBtn');
 const questionContainer = document.getElementById('questionContainer');
+const confirmationContainer = document.getElementById('confirmationContainer');
+const continueBtn = document.getElementById('continueBtn');
 const responseContainer = document.getElementById('responseContainer');
 const finalMessage = document.getElementById('finalMessage');
 const emailForm = document.getElementById('emailForm');
 const nameInput = document.getElementById('nameInput');
-const emailInput = document.getElementById('emailInput');
+const mobileInput = document.getElementById('mobileInput');
 const dateInput = document.getElementById('dateInput');
 const timeInput = document.getElementById('timeInput');
 const placeInput = document.getElementById('placeInput');
 const displayName = document.getElementById('displayName');
-const displayEmail = document.getElementById('displayEmail');
+const displayMobile = document.getElementById('displayMobile');
 const displayDate = document.getElementById('displayDate');
 const displayTime = document.getElementById('displayTime');
 const displayPlace = document.getElementById('displayPlace');
@@ -69,11 +71,20 @@ yesBtn.addEventListener('click', function() {
     // Hide question container
     questionContainer.style.display = 'none';
     
-    // Show response container with email form
-    responseContainer.classList.remove('hidden');
+    // Show confirmation container
+    confirmationContainer.classList.remove('hidden');
     
     // Add confetti effect (simple CSS animation)
     createConfetti();
+});
+
+// Handle Continue button click
+continueBtn.addEventListener('click', function() {
+    // Hide confirmation container
+    confirmationContainer.classList.add('hidden');
+    
+    // Show response container with form
+    responseContainer.classList.remove('hidden');
 });
 
 // Handle email form submission
@@ -81,10 +92,16 @@ emailForm.addEventListener('submit', function(e) {
     e.preventDefault();
     
     const name = nameInput.value;
-    const email = emailInput.value;
+    const mobile = mobileInput.value;
     const date = dateInput.value;
     const time = timeInput.value;
     const place = placeInput.value;
+    
+    // Validate mobile number (10 digits)
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        alert('Please enter a valid 10-digit mobile number');
+        return;
+    }
     
     // Format date nicely
     const dateObj = new Date(date);
@@ -105,7 +122,7 @@ emailForm.addEventListener('submit', function(e) {
     
     // Display all the information
     displayName.textContent = name;
-    displayEmail.textContent = email;
+    displayMobile.textContent = mobile;
     displayDate.textContent = formattedDate;
     displayTime.textContent = formattedTime;
     displayPlace.textContent = place;
@@ -113,7 +130,7 @@ emailForm.addEventListener('submit', function(e) {
     // Log to console
     console.log('Date Details Received:');
     console.log('Name:', name);
-    console.log('Email:', email);
+    console.log('Mobile:', mobile);
     console.log('Date:', formattedDate);
     console.log('Time:', formattedTime);
     console.log('Place:', place);
@@ -121,7 +138,7 @@ emailForm.addEventListener('submit', function(e) {
     // Store in localStorage for demo purposes
     localStorage.setItem('dateDetails', JSON.stringify({
         name: name,
-        email: email,
+        mobile: mobile,
         date: formattedDate,
         time: formattedTime,
         place: place
@@ -135,11 +152,11 @@ emailForm.addEventListener('submit', function(e) {
         },
         body: JSON.stringify({
             name: name,
-            email: email,
+            mobile: mobile,
             date: formattedDate,
             time: formattedTime,
             place: place,
-            message: `New dinner date request!\n\nName: ${name}\nEmail: ${email}\nPreferred Date: ${formattedDate}\nPreferred Time: ${formattedTime}\nPreferred Place: ${place}`
+            message: `New dinner date request!\n\nName: ${name}\nMobile: ${mobile}\nPreferred Date: ${formattedDate}\nPreferred Time: ${formattedTime}\nPreferred Place: ${place}`
         })
     }).then(response => {
         if (response.ok) {
